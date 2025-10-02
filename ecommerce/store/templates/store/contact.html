@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Parfumes </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <link href="{% static 'css/store/bootstrap.css' %}" rel='stylesheet' type='text/css' />
+    <link href="{% static 'css/store/style.css' %}" rel='stylesheet' type='text/css' />
+    <link href='//fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700' rel='stylesheet' type='text/css'>
+    <link href='//fonts.googleapis.com/css?family=Dorsa' rel='stylesheet' type='text/css'>
+    <script type="text/javascript" src="{% static 'js/store/jquery-1.11.1.min.js' %}"></script>
+    <link href="{% static 'css/store/megamenu.css' %}" rel="stylesheet" type="text/css" media="all" />
+    <script type="text/javascript" src="{% static 'js/store/megamenu.js' %}"></script>
+    <script src="{% static 'js/store/jquery.easydropdown.js' %}"></script>
+
+
+    <script type="text/javascript">
+        var user = '{{user}}'
+
+        function getCookie(name) {
+            //split string and get all induvidual name=value pairs in array
+            var cookieArr = document.cookie.split(';');
+            //loop though array elements
+            for (var i = 0; i < cookieArr.length; i++) {
+                var cookiePair = cookieArr[i].split("=");
+
+                //removing whitespace at the beginning of the cookie name and compare it with the given string
+                if (name == cookiePair[0].trim()) {
+                    //decode cookie value and return
+                    return decodeURIComponent(cookiePair[1]);
+                }
+            }
+            //return null if not found
+            return null;
+        }
+
+        var cart = JSON.parse(getCookie('cart'));
+        if (cart == undefined) {
+            cart = {}
+            console.log("cart was created")
+            document.cookie = "cart=" + JSON.stringify(cart) + ";domain=;path=/"
+        }
+        console.log("cart:", cart);
+    </script>
+</head>
+
+<body>
+    <div class="men_banner">
+        <div class="container">
+            <div class="header_top">
+                <div class="header_top_left">
+                    <div class="box_11">
+                        <a href="{% url 'cart' %}">
+                            <h4>
+                                <p>Cart: <span>{{cartItems}}</span> items</p><img src="{% static 'images/cartbag.png' %}" width="25" height="25" alt="" />
+                                <div class="clearfix"> </div>
+                            </h4>
+                        </a>
+                    </div>
+                    <p class="empty"><a href="" onclick="clearCart()" class="simpleCart_empty">Empty Cart</a></p>
+                    <div class="clearfix"> </div>
+                </div>
+                <div class="header_top_right">
+                    <div class="lang_list">
+                        <select tabindex="4" class="dropdown">
+							<option value="" class="label" value="">$ Us</option>
+							<option value="1">Dollar</option>
+							<option value="2">Euro</option>
+						</select>
+                    </div>
+                    <ul class="header_user_info">
+                        <a class="login" href="{% url 'user_profile' %}">
+                            <i class="user"> </i>
+                            <li class="user_desc" id="usrprofile">My Account</li>
+                        </a>
+                        <div class="clearfix"> </div>
+                    </ul>
+
+
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+            <div class="header_bottom">
+                <div class="logo">
+                    <h1><a href="{% url 'home_page' %}"><span class="m_1">P</span>arfumes</a></h1>
+                </div>
+                <div class="menu">
+                    <ul class="megamenu skyblue">
+                        <li>
+                            <div class="megapanel">
+                                <div class="row">
+                                    <div class="col2">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a class="color4" href="{% url 'store' %}">Store</a>
+
+                        </li>
+                        <li class="active grid"><a class="color10" href="{% url 'brands' %}">Brands</a></li>
+                        <li><a class="color3" href="{% url 'store' %}">Sale</a></li>
+                        <li><a class="color7" href="{% url 'contact' %}">Contact</a></li>
+                        <div class="clearfix"> </div>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+        </div>
+    </div>
+    <div class="men">
+        <div class="container">
+            <div class="grid_1">
+                <h1>Contact Info</h1>
+                <p>Tell us about your issue so we can help you more quickly.</p>
+            </div>
+            <div class="grid_4">
+                <div class="grid_2 preffix_1">
+                    <ul class="iphone">
+                        <i class="phone"> </i>
+                        <li class="phone_desc">Phone : +69 0123456789 </li>
+                        <div class="clearfix"> </div>
+                    </ul>
+                    <ul class="iphone">
+                        <i class="flag"> </i>
+                        <li class="phone_desc">Website : <a href="">www.parfumesweb.com</a></li>
+                        <div class="clearfix"> </div>
+                    </ul>
+                </div>
+                <div class="grid_3">
+                    <ul class="iphone">
+                        <i class="msg"> </i>
+                        <li class="phone_desc">Email : <a href="">parfumes@mail.com</a> </li>
+                        <div class="clearfix"> </div>
+                    </ul>
+                    <ul class="iphone">
+                        <i class="home"> </i>
+                        <li class="phone_desc">Address : Athens, Greece </li>
+                        <div class="clearfix"> </div>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+            <div class="contact_form">
+                <h2>Feedback</h2>
+                <form method="POST" action="{% url 'contact_us' %}">
+                    <!-- <form method="POST" action=""></form> -->
+                    {% csrf_token %}
+                    <div class="col-md-6 to">
+                        <!-- <input type="text" class="text" value="Name"> -->
+                        <input type="text" name="email" class="text" placeholder="Email">
+                        <input type="text" name="subject" class="text" placeholder="Subject">
+                    </div>
+                    <div class="col-md-6 text">
+                        <textarea name="message" placeholder="Message">Message</textarea>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="but__center"><input type="submit" value="Send message &gt;&gt;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3213812.2329896777!2d22.238235054941764!3d38.12883246508444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135b4ac711716c63%3A0x363a1775dc9a2d1d!2zzpXOu867zqzOtM6x!5e0!3m2!1sel!2sgr!4v1611922207937!5m2!1sel!2sgr">
+		</iframe>
+    </div>
+    <div class="footer">
+        <div class="container">
+            <div class="newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter and stay updated on the latest special offers!</p>
+                <form>
+                    <input type="text">
+                    <input type="submit" value="SUBSCRIBE">
+                </form>
+            </div>
+
+            <ul class="social">
+                <li>
+                    <a href=""> <i class="instagram"> </i> </a>
+                </li>
+                <li><a href=""><i class="fb"> </i> </a></li>
+                <li><a href=""><i class="tw"> </i> </a></li>
+            </ul>
+
+        </div>
+    </div>
+    <script type="text/javascript" src="{% static 'js/store/cart.js'  %}"></script>
+    <script type=text/javascript>
+        var profile = document.getElementById('usrprofile');
+        if (user != 'Guest User')
+            profile.innerHTML = "Profile ";
+    </script>
+</body>
+
+</html>
